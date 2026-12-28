@@ -24,7 +24,7 @@ export default function Header() {
   const navItems = [
     { label: '제품 및 서비스', href: '#solutions' },
     { label: '기업 소개', href: '#about' },
-    { label: '도입 문의', href: '#contact' },
+    { label: '도입 문의', href: '/inquiry' },
   ];
 
   return (

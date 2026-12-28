@@ -73,7 +73,7 @@ export default function Home() {
             <a href="#about" className="hover:text-white transition-colors">
               기업 소개
             </a>
-            <a href="#contact" className="hover:text-white transition-colors">
+            <a href="/inquiry" className="hover:text-white transition-colors">
               도입 문의
             </a>
           </nav>
@@ -107,7 +107,7 @@ export default function Home() {
                 <ArrowRight className="w-4 h-4" />
               </a>
               <a
-                href="#contact"
+                href="/inquiry"
                 className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-6 py-3.5 text-sm font-semibold text-slate-900 hover:bg-slate-50 transition-colors"
               >
                 도입 및 데모 문의
@@ -164,7 +164,7 @@ export default function Home() {
 
                 <div className="mt-8 pt-6 border-t border-slate-100">
                   <a
-                    href="#contact"
+                    href="/inquiry"
                     className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-900 hover:underline"
                   >
                     상세 도입 문의
@@ -213,130 +213,6 @@ export default function Home() {
               </div>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* Contact Section */}
-      <section id="contact" className="py-24 bg-slate-50 border-t border-slate-200">
-        <div className="max-w-5xl mx-auto px-6">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between mb-8">
-            <div>
-              <h2 className="text-3xl font-bold tracking-tight text-slate-900">
-                ?? ?? ???
-              </h2>
-              <p className="mt-3 text-slate-600">
-                ?? ?? ? ?? ??? ?????. ???? ?? ? ??????.
-              </p>
-            </div>
-            <button
-              type="button"
-              className="inline-flex items-center justify-center rounded-lg bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-slate-800 transition-colors shrink-0"
-            >
-              ?? ??
-            </button>
-          </div>
-
-          <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-            <div className="overflow-x-auto">
-              <table className="min-w-full text-sm">
-                <thead className="bg-slate-50 border-b border-slate-200">
-                  <tr className="text-left text-slate-600">
-                    <th className="px-6 py-4 font-semibold w-20">??</th>
-                    <th className="px-6 py-4 font-semibold">??</th>
-                    <th className="px-6 py-4 font-semibold w-32">???</th>
-                    <th className="px-6 py-4 font-semibold w-32">???</th>
-                    <th className="px-6 py-4 font-semibold w-28">??</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100">
-                  {[
-                    {
-                      id: 5,
-                      title: 'MiniPent ?? ?? ?? ??????.',
-                      author: '?*?',
-                      date: '2026-04-10',
-                      status: '??',
-                    },
-                    {
-                      id: 4,
-                      title: 'NodeSence CI/CD ?? ?? ??',
-                      author: '?*?',
-                      date: '2026-04-08',
-                      status: '????',
-                    },
-                    {
-                      id: 3,
-                      title: 'ZeroDayNet ?? ?? ??',
-                      author: '?*?',
-                      date: '2026-04-05',
-                      status: '????',
-                    },
-                    {
-                      id: 2,
-                      title: '?? ? ???? MiniPent PoC ?? ??',
-                      author: '?*?',
-                      date: '2026-04-02',
-                      status: '????',
-                    },
-                    {
-                      id: 1,
-                      title: '?? ?? ??? ??? ?? ??',
-                      author: '?*?',
-                      date: '2026-03-28',
-                      status: '????',
-                    },
-                  ].map((post) => (
-                    <tr key={post.id} className="hover:bg-slate-50 transition-colors">
-                      <td className="px-6 py-4 text-slate-500">{post.id}</td>
-                      <td className="px-6 py-4">
-                        <span className="font-medium text-slate-900 hover:underline cursor-pointer">
-                          {post.title}
-                        </span>
-                      </td>
-                      <td className="px-6 py-4 text-slate-600">{post.author}</td>
-                      <td className="px-6 py-4 text-slate-500">{post.date}</td>
-                      <td className="px-6 py-4">
-                        <span
-                          className={`inline-flex items-center rounded-full px-2.5 py-1 text-xs font-medium ${
-                            post.status === '????'
-                              ? 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200'
-                              : 'bg-slate-100 text-slate-700 ring-1 ring-slate-200'
-                          }`}
-                        >
-                          {post.status}
-                        </span>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <div className="flex items-center justify-between border-t border-slate-200 px-6 py-4 text-sm text-slate-500">
-              <p>? 5?</p>
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-400"
-                  aria-label="?? ???"
-                  disabled
-                >
-                  ?
-                </button>
-                <span className="inline-flex h-9 w-9 items-center justify-center rounded-md bg-slate-900 text-white font-medium">
-                  1
-                </span>
-                <button
-                  type="button"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-400"
-                  aria-label="?? ???"
-                  disabled
-                >
-                  ?
-                </button>
-              </div>
-            </div>
-          </div>
-          <p className="mt-4 text-xs text-slate-500">* ?? ???? ??? ?? ??????. ??? ?? ? ?? ?? ??? ?????.</p>
         </div>
       </section>
 
