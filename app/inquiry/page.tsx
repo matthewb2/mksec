@@ -1,7 +1,9 @@
 import React, { Suspense } from 'react';
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { Lock, Mail, Building2, ArrowLeft } from 'lucide-react';
 import { ContactBoard, ContactBoardFallback } from '../components/ContactBoard';
+import Header from '../components/Header';
 
 export const metadata: Metadata = {
   title: '도입 문의 | 엠케이시큐리티',
@@ -16,26 +18,7 @@ export default function InquiryPage({
   return (
     <div className="min-h-screen bg-white text-slate-900 font-sans flex flex-col selection:bg-slate-900 selection:text-white">
       {/* Header / Navigation */}
-      <header className="sticky top-0 z-50 bg-slate-900/95 backdrop-blur-md border-b border-slate-800">
-        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-          <a href="/" className="flex items-center gap-2.5 font-bold text-xl tracking-tight text-white">
-            <img src="/mklogo.svg" alt="엠케이시큐리티" className="h-8 w-auto shrink-0 brightness-0 invert" />
-            <span>엠케이시큐리티</span>
-          </a>
-
-          <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
-            <a href="/#solutions" className="hover:text-white transition-colors">
-              제품 및 서비스
-            </a>
-            <a href="/#about" className="hover:text-white transition-colors">
-              기업 소개
-            </a>
-            <a href="/inquiry" className="text-white transition-colors">
-              도입 문의
-            </a>
-          </nav>
-        </div>
-      </header>
+      <Header />
 
       {/* Inquiry Board */}
       <main className="flex-1 bg-slate-50">
@@ -58,12 +41,12 @@ export default function InquiryPage({
                   제품 도입 및 기술 문의를 남겨주세요. 담당자가 확인 후 안내드립니다.
                 </p>
               </div>
-              <button
-                type="button"
+              <Link
+                href="/inquiry/write"
                 className="inline-flex items-center justify-center rounded-lg bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-slate-800 transition-colors shrink-0"
               >
                 문의 작성
-              </button>
+              </Link>
             </div>
 
             <Suspense fallback={<ContactBoardFallback />}>

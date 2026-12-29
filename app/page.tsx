@@ -1,4 +1,5 @@
 import React from 'react';
+import Header from './components/Header';
 import {
   Shield,
   SearchCode,
@@ -17,9 +18,9 @@ export default function Home() {
       name: 'MiniPent',
       subtitle: '침입 탐지 솔루션 (IDS)',
       description:
-        '실시간 네트워크 트래픽을 정밀 분석하여 비정상적인 접근과 지능형 침입 시도를 즉각 탐지하고 차단하는 경량·고성능 침입 탐지 시스템입니다.',
+        '실시간 네트워크 트래픽을 시뮬레이션 하여 비정상적인 접근과 지능형 침입 시도를 즉각 탐지하는 경량·고성능 침입 탐지 시스템입니다.',
       features: [
-        '실시간 패킷 모니터링 및 이상 징후 탐지',
+        '실시간 패킷 재현 및 이상 징후 탐지',
         '저사양·엣지 환경에도 최적화된 경량 엔진',
         '위협 발생 시 즉각적인 알림 및 로그 분석',
       ],
@@ -27,8 +28,8 @@ export default function Home() {
       tag: 'Network Security',
     },
     {
-      id: 'nodesence',
-      name: 'NodeSence',
+      id: 'sentinelnode',
+      name: 'SentinelNode',
       subtitle: '정적 코드 분석기 (SAST)',
       description:
         'AST(추상 구문 트리) 기반의 정밀 분석과 CVE 취약점 데이터베이스를 결합하여, 소스코드 내 잠재적 보안 약점과 실수를 빌드 전 단계에서 찾아냅니다.',
@@ -59,27 +60,7 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-white text-slate-900 font-sans selection:bg-slate-900 selection:text-white">
       {/* Header / Navigation */}
-      <header className="sticky top-0 z-50 bg-slate-900/95 backdrop-blur-md border-b border-slate-800">
-        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-          <a href="#" className="flex items-center gap-2.5 font-bold text-xl tracking-tight text-white">
-            <img src="/mklogo.svg" alt="엠케이시큐리티" className="h-8 w-auto shrink-0 brightness-0 invert" />
-            <span>엠케이시큐리티</span>
-          </a>
-
-          <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
-            <a href="#solutions" className="hover:text-white transition-colors">
-              제품 및 서비스
-            </a>
-            <a href="#about" className="hover:text-white transition-colors">
-              기업 소개
-            </a>
-            <a href="/inquiry" className="hover:text-white transition-colors">
-              도입 문의
-            </a>
-          </nav>
-
-        </div>
-      </header>
+      <Header />
 
       {/* Hero Section */}
       <section className="relative overflow-hidden border-b border-slate-100">
