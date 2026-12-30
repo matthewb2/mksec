@@ -23,11 +23,21 @@ export function getGoogleClientId(): string {
   return process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID ?? '';
 }
 
-export function getGoogleRedirectUri(): string {
-  return (
-    process.env.GOOGLE_REDIRECT_URI ??
-    'http://localhost:3000/api/auth/callback/google'
-  );
+export function getGoogleRedirectUri(origin?: string): string {
+  if (process.env.GOOGLE_REDIRECT_URI) {
+    return process.env.GOOGLE_REDIRECT_URI;
+  }
+  if (origin) {
+    try {
+      const url = new URL(origin);
+      if (url.hostname !== 'localhost' && url.hostname !== '127.0.0.1') {
+        return `${url.origin}/api/auth/callback/google`;
+      }
+    } catch {
+      // fall back to default localhost URL below
+    }
+  }
+  return 'http://localhost:3000/api/auth/callback/google';
 }
 
 export function getGoogleAuthEndpoint(): string {
@@ -43,12 +53,16 @@ export function sanitizeInternalRedirect(
   return '/';
 }
 
-export function buildGoogleAuthUrl(state: string, nonce: string): URL {
+export function buildGoogleAuthUrl(
+  state: string,
+  nonce: string,
+  origin?: string
+): URL {
   const url = new URL(getGoogleAuthEndpoint());
   url.searchParams.set('client_id', getGoogleClientId());
-  url.searchParams.set('redirect_uri', getGoogleRedirectUri());
+  url.searchParams.set('redirect_uri', getGoogleRedirectUri(origin));
   url.searchParams.set('response_type', 'id_token');
-  url.searchParams.set('response_mode', 'query');
+  url.searchParams.set('response_mode', 'fragment');
   url.searchParams.set('scope', 'openid email profile');
   url.searchParams.set('state', state);
   url.searchParams.set('nonce', nonce);

@@ -22,7 +22,16 @@ export async function GET(request: NextRequest) {
   const nonce = crypto.randomUUID();
   const payload: GoogleOAuthStatePayload = { state, nonce, redirectTo };
 
-  const response = NextResponse.redirect(buildGoogleAuthUrl(state, nonce), 302);
+  const forwardedHost = request.headers.get('x-forwarded-host');
+  const forwardedProto = request.headers.get('x-forwarded-proto');
+  const origin = forwardedHost
+    ? `${forwardedProto ?? 'https'}://${forwardedHost}`
+    : request.nextUrl.origin;
+
+  const response = NextResponse.redirect(
+    buildGoogleAuthUrl(state, nonce, origin),
+    302
+  );
   response.cookies.set(GOOGLE_OAUTH_STATE_COOKIE, JSON.stringify(payload), {
     httpOnly: true,
     sameSite: 'lax',

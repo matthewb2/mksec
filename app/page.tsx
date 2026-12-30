@@ -200,20 +200,6 @@ export default function Home() {
       {/* Footer */}
       <footer className="bg-white border-t border-slate-200 py-12">
         <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6 text-sm text-slate-500">
-          <div className="flex items-center gap-2 font-semibold text-slate-900">
-            <Lock className="w-4 h-4" />
-            <span>엠케이시큐리티</span>
-          </div>
-          <div className="flex flex-wrap items-center gap-6">
-            <span className="inline-flex items-center gap-1.5">
-              <Mail className="w-4 h-4" />
-              contact@mksecurity.io
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <Building2 className="w-4 h-4" />
-              경기도 성남시
-            </span>
-          </div>
           <p>© 2026 엠케이시큐리티. All rights reserved.</p>
         </div>
       </footer>
