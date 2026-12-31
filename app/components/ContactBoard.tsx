@@ -57,7 +57,22 @@ async function getContactPosts(page: number): Promise<PostListResponse | null> {
 export function ContactBoardFallback() {
   return (
     <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-      <div className="divide-y divide-slate-100">
+      <div className="md:hidden divide-y divide-slate-100">
+        <div className="px-5 py-4">
+          <div className="h-4 w-3/4 rounded bg-slate-100" />
+          <div className="mt-2 h-3 w-1/3 rounded bg-slate-100" />
+        </div>
+        <div className="px-5 py-4">
+          <div className="h-4 w-2/3 rounded bg-slate-100" />
+          <div className="mt-2 h-3 w-1/3 rounded bg-slate-100" />
+        </div>
+        <div className="px-5 py-4">
+          <div className="h-4 w-4/5 rounded bg-slate-100" />
+          <div className="mt-2 h-3 w-1/3 rounded bg-slate-100" />
+        </div>
+      </div>
+
+      <div className="hidden md:block">
         <div className="bg-slate-50 px-6 py-4 text-sm font-semibold text-slate-600">
           번호 · 제목 · 작성자 · 등록일
         </div>
@@ -90,7 +105,44 @@ export async function ContactBoard({
   return (
     <>
       <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-        <div className="overflow-x-auto">
+        <div className="md:hidden divide-y divide-slate-100">
+          {data === null ? (
+            <p className="px-5 py-14 text-center text-sm text-slate-500">
+              게시글을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.
+            </p>
+          ) : items.length === 0 ? (
+            <p className="px-5 py-14 text-center text-sm text-slate-500">
+              등록된 문의가 없습니다.
+            </p>
+          ) : (
+            items.map((post, index) => {
+              const number = total - (currentPage - 1) * PAGE_SIZE - index;
+              return (
+                <div key={post._id} className="px-5 py-4">
+                  <div className="flex items-start gap-3">
+                    <span className="mt-0.5 shrink-0 text-xs font-medium text-slate-400 tabular-nums">
+                      {number}
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <p className="text-sm font-medium text-slate-900 break-words">
+                        {post.title}
+                      </p>
+                      <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+                        <span>{post.user?.name ?? '익명'}</span>
+                        <span className="text-slate-300" aria-hidden="true">
+                          ·
+                        </span>
+                        <span>{formatDate(post.createdAt)}</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              );
+            })
+          )}
+        </div>
+
+        <div className="hidden md:block overflow-x-auto">
           <table className="min-w-full text-sm">
             <thead className="bg-slate-50 border-b border-slate-200">
               <tr className="text-left text-slate-600">
@@ -135,7 +187,7 @@ export async function ContactBoard({
           </table>
         </div>
 
-        <div className="flex items-center justify-between border-t border-slate-200 px-6 py-4 text-sm text-slate-500">
+        <div className="flex flex-col gap-3 border-t border-slate-200 px-5 py-4 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <p>총 {total}건</p>
           <div className="flex items-center gap-2">
             {currentPage > 1 ? (
